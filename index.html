@@ -1,0 +1,1754 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gnaneswar — Creative Full-Stack Developer</title>
+  <meta name="description" content="Semantic, responsive developer portfolio showcasing CSS Grid, Flexbox, mobile-first design, and dynamic theming." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. CUSTOM CSS VARIABLES & DYNAMIC THEME SYSTEM
+       ========================================================================== */
+    :root {
+      /* Typography */
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+      /* Layout & Spacing */
+      --container-max: 1180px;
+      --nav-height: 4.5rem;
+      --radius-sm: 0.5rem;
+      --radius-md: 1rem;
+      --radius-lg: 1.5rem;
+      --radius-pill: 9999px;
+
+      /* Transitions */
+      --transition-fast: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+      --transition-base: 320ms cubic-bezier(0.22, 1, 0.36, 1);
+      --transition-theme: background-color 300ms ease, color 300ms ease, border-color 300ms ease, box-shadow 300ms ease;
+
+      /* Default Light Mode Palette */
+      --bg-body: #f5f7fb;
+      --bg-surface: rgba(255, 255, 255, 0.78);
+      --bg-surface-solid: #ffffff;
+      --bg-surface-hover: rgba(255, 255, 255, 0.96);
+      --bg-subtle: #e9eef6;
+
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      --border-subtle: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(15, 23, 42, 0.16);
+
+      --accent-primary: #4f46e5;
+      --accent-primary-hover: #4338ca;
+      --accent-secondary: #0ea5e9;
+      --accent-glow: rgba(79, 70, 229, 0.18);
+      --accent-soft: rgba(79, 70, 229, 0.1);
+
+      --status-online: #10b981;
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 12px 30px -10px rgba(15, 23, 42, 0.09);
+      --shadow-lg: 0 24px 50px -15px rgba(15, 23, 42, 0.14);
+
+      --gradient-mesh-1: rgba(79, 70, 229, 0.14);
+      --gradient-mesh-2: rgba(14, 165, 233, 0.14);
+    }
+
+    [data-theme="dark"] {
+      --bg-body: #090d16;
+      --bg-surface: rgba(17, 24, 39, 0.68);
+      --bg-surface-solid: #111827;
+      --bg-surface-hover: rgba(26, 35, 56, 0.85);
+      --bg-subtle: rgba(30, 41, 59, 0.65);
+
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(148, 163, 184, 0.25);
+
+      --accent-primary: #818cf8;
+      --accent-primary-hover: #a5b4fc;
+      --accent-secondary: #38bdf8;
+      --accent-glow: rgba(129, 140, 248, 0.28);
+      --accent-soft: rgba(129, 140, 248, 0.14);
+
+      --status-online: #34d399;
+      --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 16px 36px -10px rgba(0, 0, 0, 0.48);
+      --shadow-lg: 0 28px 60px -15px rgba(0, 0, 0, 0.68);
+
+      --gradient-mesh-1: rgba(99, 102, 241, 0.2);
+      --gradient-mesh-2: rgba(56, 189, 248, 0.14);
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE TYPOGRAPHY
+       ========================================================================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-body);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+      transition: var(--transition-theme);
+      background-image:
+        radial-gradient(circle at 15% 10%, var(--gradient-mesh-1), transparent 36%),
+        radial-gradient(circle at 85% 22%, var(--gradient-mesh-2), transparent 34%),
+        radial-gradient(circle at 50% 88%, var(--gradient-mesh-1), transparent 42%);
+      background-attachment: fixed;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    img,
+    svg {
+      display: block;
+    }
+
+    /* Accessible Focus Ring */
+    :focus-visible {
+      outline: 2px solid var(--accent-primary);
+      outline-offset: 3px;
+    }
+
+    /* Container & Section Defaults */
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: 1.25rem;
+    }
+
+    section {
+      padding-block: 4.25rem;
+    }
+
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .section-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .section-eyebrow::before {
+      content: '';
+      width: 1.25rem;
+      height: 2px;
+      background: var(--accent-primary);
+      border-radius: 2px;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 3.8vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .section-subtitle {
+      color: var(--text-secondary);
+      max-width: 62ch;
+      font-size: 1rem;
+    }
+
+    /* Glass Card Surface */
+    .glass-card {
+      background: var(--bg-surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition-base), border-color var(--transition-fast), box-shadow var(--transition-base), var(--transition-theme);
+    }
+
+    .glass-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* Buttons (Flexbox aligned) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.75rem 1.35rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px) scale(0.99);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      color: #ffffff;
+      box-shadow: 0 8px 20px -6px var(--accent-glow);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 26px -6px var(--accent-glow);
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface);
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-surface-hover);
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================================================
+       3. STICKY NAVIGATION BAR (Flexbox)
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--nav-height);
+      background: var(--bg-surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-subtle);
+      transition: var(--transition-theme);
+    }
+
+    .nav-container {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      width: 2rem;
+      height: 2rem;
+      border-radius: 0.6rem;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: 0 6px 16px -4px var(--accent-glow);
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .nav-links a {
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color var(--transition-fast), background-color var(--transition-fast);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text-primary);
+      background: var(--accent-soft);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .theme-toggle,
+    .mobile-menu-btn {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface-solid);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast);
+    }
+
+    .theme-toggle:hover,
+    .mobile-menu-btn:hover {
+      border-color: var(--accent-primary);
+      transform: translateY(-1px);
+    }
+
+    .theme-toggle svg,
+    .mobile-menu-btn svg {
+      width: 1.15rem;
+      height: 1.15rem;
+    }
+
+    /* Toggle icons based on theme */
+    [data-theme="dark"] .icon-moon { display: none; }
+    [data-theme="light"] .icon-sun { display: none; }
+
+    /* Mobile Drawer */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: var(--nav-height);
+      left: 0;
+      right: 0;
+      background: var(--bg-surface-solid);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 1rem 1.25rem 1.5rem;
+      box-shadow: var(--shadow-lg);
+      z-index: 99;
+    }
+
+    .mobile-nav.open {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .mobile-nav a {
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-md);
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .mobile-nav a:hover {
+      background: var(--accent-soft);
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       4. HERO SECTION & BENTO GRID (CSS Grid - Mobile-First)
+       ========================================================================== */
+    .hero-section {
+      padding-top: 2.5rem;
+      padding-bottom: 3.5rem;
+    }
+
+    .bento-hero {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    .bento-card {
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-main {
+      gap: 1.5rem;
+    }
+
+    .availability-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      width: fit-content;
+      padding: 0.35rem 0.85rem;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .pulse-dot {
+      width: 0.55rem;
+      height: 0.55rem;
+      border-radius: 50%;
+      background: var(--status-online);
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
+      70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    .hero-title {
+      font-size: clamp(2.15rem, 5.2vw, 3.6rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.08;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-desc {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      max-width: 56ch;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.85rem;
+      margin-top: 0.25rem;
+    }
+
+    .social-row {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-top: 0.5rem;
+    }
+
+    .social-link {
+      width: 2.4rem;
+      height: 2.4rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-subtle);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      transition: transform var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .social-link:hover {
+      color: var(--accent-primary);
+      border-color: var(--accent-primary);
+      transform: translateY(-2px);
+    }
+
+    /* Profile / Stats Bento Cards */
+    .profile-card {
+      align-items: flex-start;
+      gap: 1.25rem;
+      background:
+        linear-gradient(160deg, var(--accent-soft), transparent 60%),
+        var(--bg-surface);
+    }
+
+    .avatar-ring {
+      width: 4.5rem;
+      height: 4.5rem;
+      border-radius: 1.25rem;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      box-shadow: 0 10px 25px -8px var(--accent-glow);
+    }
+
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 1.08rem;
+      background: var(--bg-surface-solid);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--accent-primary);
+    }
+
+    .profile-meta h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .profile-meta p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+      width: 100%;
+    }
+
+    .stat-tile {
+      padding: 0.85rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .stat-value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Location & Focus Card */
+    .focus-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      margin-top: 0.75rem;
+    }
+
+    .focus-item {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .focus-badge {
+      width: 1.75rem;
+      height: 1.75rem;
+      border-radius: 0.5rem;
+      background: var(--accent-soft);
+      color: var(--accent-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       5. PROJECTS SHOWCASE (Filterable + Asymmetric CSS Grid)
+       ========================================================================== */
+    .projects-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .filter-btn {
+      padding: 0.48rem 1rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .filter-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .filter-btn.active {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: #ffffff;
+      box-shadow: 0 6px 16px -4px var(--accent-glow);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1.5rem;
+      gap: 1.25rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .project-card.hidden {
+      display: none;
+    }
+
+    .project-visual {
+      height: 150px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--text-primary);
+    }
+
+    .visual-indigo {
+      background: linear-gradient(135deg, rgba(79, 70, 229, 0.25), rgba(14, 165, 233, 0.18));
+    }
+
+    .visual-emerald {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(56, 189, 248, 0.16));
+    }
+
+    .visual-amber {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(239, 68, 68, 0.15));
+    }
+
+    .visual-violet {
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.26), rgba(236, 72, 153, 0.16));
+    }
+
+    .project-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .project-title {
+      font-size: 1.22rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .project-year {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--radius-pill);
+      background: var(--bg-subtle);
+    }
+
+    .project-desc {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      padding: 0.28rem 0.65rem;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      color: var(--accent-primary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .project-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-subtle);
+      gap: 0.75rem;
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent-primary);
+      transition: gap var(--transition-fast);
+    }
+
+    .project-link:hover {
+      gap: 0.6rem;
+    }
+
+    /* ==========================================================================
+       6. SKILLS MATRIX & EXPERIENCE TIMELINE (CSS Grid)
+       ========================================================================== */
+    .matrix-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .skills-matrix {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .skill-group {
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .skill-group-header {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .skill-group-header h3 {
+      font-size: 1.02rem;
+      font-weight: 700;
+    }
+
+    .skill-meter-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .skill-meter {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .skill-meter-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      font-weight: 500;
+    }
+
+    .skill-meter-top span:last-child {
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-subtle);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+    }
+
+    /* Experience Timeline */
+    .timeline-card {
+      padding: 1.65rem;
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      position: relative;
+      padding-left: 1.5rem;
+      margin-top: 1.25rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0.35rem;
+      top: 0.45rem;
+      bottom: 0.45rem;
+      width: 2px;
+      background: var(--border-strong);
+      border-radius: 2px;
+    }
+
+    .timeline-item {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -1.48rem;
+      top: 0.42rem;
+      width: 0.72rem;
+      height: 0.72rem;
+      border-radius: 50%;
+      background: var(--accent-primary);
+      border: 2px solid var(--bg-surface-solid);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .timeline-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .timeline-role {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .timeline-date {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent-primary);
+    }
+
+    .timeline-company {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .timeline-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       7. CONTACT SECTION & STYLED FORM (CSS Grid)
+       ========================================================================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .contact-info {
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .contact-methods {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .contact-method {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 0.85rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .contact-method strong {
+      display: block;
+      font-size: 0.88rem;
+    }
+
+    .contact-method span {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .contact-form {
+      padding: 1.75rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .form-group label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface-solid);
+      color: var(--text-primary);
+      font-size: 0.95rem;
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+
+    textarea.form-control {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .form-feedback {
+      display: none;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-md);
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: var(--status-online);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .form-feedback.visible {
+      display: block;
+    }
+
+    /* ==========================================================================
+       8. FOOTER (Flexbox)
+       ========================================================================== */
+    .site-footer {
+      border-top: 1px solid var(--border-subtle);
+      padding-block: 2rem;
+      margin-top: 2rem;
+      background: var(--bg-surface);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       9. SCROLL REVEAL ANIMATIONS
+       ========================================================================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1), transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       10. MOBILE-FIRST RESPONSIVE MEDIA QUERIES
+       ========================================================================== */
+    /* Tablet Breakpoint (min-width: 640px) */
+    @media (min-width: 640px) {
+      .container {
+        padding-inline: 1.75rem;
+      }
+
+      .projects-toolbar {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+
+      .skills-matrix {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .contact-form {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .form-group.full-width,
+      .form-submit-row {
+        grid-column: 1 / -1;
+      }
+
+      .footer-inner {
+        flex-direction: row;
+        text-align: left;
+      }
+    }
+
+    /* Medium Desktop / Tablet Landscape (min-width: 768px) */
+    @media (min-width: 768px) {
+      .nav-links {
+        display: flex;
+      }
+
+      .mobile-menu-btn {
+        display: none;
+      }
+
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* Large Desktop (min-width: 1024px) */
+    @media (min-width: 1024px) {
+      section {
+        padding-block: 5.5rem;
+      }
+
+      /* Bento Hero Architecture */
+      .bento-hero {
+        grid-template-columns: repeat(12, 1fr);
+        grid-template-rows: auto auto;
+      }
+
+      .hero-main {
+        grid-column: span 8;
+        grid-row: span 2;
+        padding: 2.75rem;
+      }
+
+      .profile-card {
+        grid-column: span 4;
+      }
+
+      .focus-card {
+        grid-column: span 4;
+      }
+
+      /* Asymmetric Featured Projects Grid */
+      .projects-grid {
+        grid-template-columns: repeat(12, 1fr);
+      }
+
+      .project-card {
+        grid-column: span 6;
+      }
+
+      .project-card.featured {
+        grid-column: span 7;
+      }
+
+      .project-card.compact {
+        grid-column: span 5;
+      }
+
+      /* Structured Skills & Experience Matrix */
+      .matrix-layout {
+        grid-template-columns: 7fr 5fr;
+        align-items: start;
+      }
+
+      .contact-grid {
+        grid-template-columns: 5fr 7fr;
+        align-items: start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ======================================================================
+       STICKY NAVIGATION BAR
+       ====================================================================== -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="#top" class="brand" aria-label="Gnaneswar Home">
+        <span class="brand-mark">&lt;/&gt;</span>
+        <span>Gnaneswar</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#about" class="active">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Skills &amp; Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle light/dark mode">
+          <!-- Sun Icon (shown in dark mode) -->
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <!-- Moon Icon (shown in light mode) -->
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle mobile menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile Navigation">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Skills &amp; Experience</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <main id="top">
+    <!-- ====================================================================
+         HERO & BENTO OVERVIEW (CSS Grid)
+         ==================================================================== -->
+    <section id="about" class="hero-section">
+      <div class="container">
+        <div class="bento-hero">
+          <!-- Main Hero Bento Tile -->
+          <article class="glass-card bento-card hero-main reveal in-view">
+            <div>
+              <div class="availability-pill">
+                <span class="pulse-dot" aria-hidden="true"></span>
+                Available for selective 2027 projects
+              </div>
+              <h1 class="hero-title" style="margin-top: 1.25rem;">
+                Crafting <span class="gradient-text">resilient interfaces</span> &amp; modern web systems.
+              </h1>
+              <p class="hero-desc" style="margin-top: 1rem;">
+                I’m a full-stack software engineer focused on accessible HTML5 architecture, expressive CSS Grid layouts, high-contrast design systems, and crisp interactive experiences that feel effortless on every screen.
+              </p>
+            </div>
+
+            <div>
+              <div class="hero-cta-row">
+                <a href="#projects" class="btn btn-primary">
+                  Explore Projects
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+                <a href="#contact" class="btn btn-secondary">Start a Conversation</a>
+              </div>
+
+              <div class="social-row" aria-label="Social Links">
+                <a href="https://github.com" target="_blank" rel="noreferrer" class="social-link" aria-label="GitHub">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+                </a>
+                <a href="https://linkedin.com" target="_blank" rel="noreferrer" class="social-link" aria-label="LinkedIn">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                </a>
+                <a href="https://x.com" target="_blank" rel="noreferrer" class="social-link" aria-label="X / Twitter">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l11.733 16h4.267l-11.733 -16z"/><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Profile & Stats Bento Tile -->
+          <article class="glass-card bento-card profile-card reveal in-view">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+              <div class="avatar-ring">
+                <div class="avatar-inner">AM</div>
+              </div>
+              <div class="profile-meta">
+                <h2>Gnaneswar</h2>
+                <p>Senior Frontend &amp; UI Engineer</p>
+              </div>
+            </div>
+
+            <div class="stats-grid">
+              <div class="stat-tile">
+                <div class="stat-value">6+</div>
+                <div class="stat-label">Years Experience</div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-value">42</div>
+                <div class="stat-label">Shipped Products</div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-value">99%</div>
+                <div class="stat-label">Lighthouse Perf</div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-value">WCAG</div>
+                <div class="stat-label">AA Accessible</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Core Focus Bento Tile -->
+          <article class="glass-card bento-card focus-card reveal in-view">
+            <div>
+              <span class="section-eyebrow">Architecture</span>
+              <h3 style="margin-top: 0.45rem; font-size: 1.15rem;">Built with modern standards</h3>
+              <ul class="focus-list">
+                <li class="focus-item">
+                  <span class="focus-badge">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                  </span>
+                  2D CSS Grid &amp; Flexbox Systems
+                </li>
+                <li class="focus-item">
+                  <span class="focus-badge">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42"/></svg>
+                  </span>
+                  Dynamic CSS Variable Theming
+                </li>
+                <li class="focus-item">
+                  <span class="focus-badge">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                  </span>
+                  Mobile-First Responsive Breakpoints
+                </li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         FILTERABLE PROJECTS SHOWCASE (Asymmetric CSS Grid)
+         ==================================================================== -->
+    <section id="projects">
+      <div class="container">
+        <div class="projects-toolbar reveal">
+          <div class="section-header" style="margin-bottom: 0;">
+            <span class="section-eyebrow">Selected Work</span>
+            <h2 class="section-title">Featured Projects</h2>
+            <p class="section-subtitle">An asymmetric grid of web applications, design systems, and interactive front-end experiments.</p>
+          </div>
+
+          <div class="filter-group" role="tablist" aria-label="Filter projects by category">
+            <button class="filter-btn active" type="button" data-filter="all">All</button>
+            <button class="filter-btn" type="button" data-filter="web">Web Apps</button>
+            <button class="filter-btn" type="button" data-filter="ui">Design Systems</button>
+            <button class="filter-btn" type="button" data-filter="fullstack">Full-Stack</button>
+          </div>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Featured Project 1 (7 columns on desktop) -->
+          <article class="glass-card project-card featured reveal" data-category="fullstack">
+            <div class="project-visual visual-indigo">
+              <span>// PulseCloud Observability Console</span>
+            </div>
+            <div>
+              <div class="project-header">
+                <h3 class="project-title">PulseCloud Analytics</h3>
+                <span class="project-year">2026</span>
+              </div>
+              <p class="project-desc" style="margin-top: 0.5rem;">
+                Real-time telemetry dashboard with sub-second log filtering, adaptive Bento widgets, and instant dark/light contrast modes built for engineering teams.
+              </p>
+            </div>
+            <div class="tag-list">
+              <span class="tag">TypeScript</span>
+              <span class="tag">React</span>
+              <span class="tag">CSS Grid</span>
+              <span class="tag">WebSockets</span>
+            </div>
+            <div class="project-footer">
+              <a href="#contact" class="project-link">Case Study <span>&rarr;</span></a>
+              <a href="https://github.com" target="_blank" rel="noreferrer" class="project-link" style="color: var(--text-secondary);">Source Code</a>
+            </div>
+          </article>
+
+          <!-- Compact Project 2 (5 columns on desktop) -->
+          <article class="glass-card project-card compact reveal" data-category="ui">
+            <div class="project-visual visual-emerald">
+              <span>// Prism Token Engine</span>
+            </div>
+            <div>
+              <div class="project-header">
+                <h3 class="project-title">Prism UI Kit</h3>
+                <span class="project-year">2026</span>
+              </div>
+              <p class="project-desc" style="margin-top: 0.5rem;">
+                Accessible multi-brand component library powered by zero-runtime CSS custom properties and semantic HTML primitives.
+              </p>
+            </div>
+            <div class="tag-list">
+              <span class="tag">CSS Variables</span>
+              <span class="tag">Storybook</span>
+              <span class="tag">ARIA</span>
+            </div>
+            <div class="project-footer">
+              <a href="#contact" class="project-link">Live Preview <span>&rarr;</span></a>
+              <a href="https://github.com" target="_blank" rel="noreferrer" class="project-link" style="color: var(--text-secondary);">Docs</a>
+            </div>
+          </article>
+
+          <!-- Compact Project 3 (5 columns on desktop) -->
+          <article class="glass-card project-card compact reveal" data-category="web">
+            <div class="project-visual visual-amber">
+              <span>// Nomad Route Planner</span>
+            </div>
+            <div>
+              <div class="project-header">
+                <h3 class="project-title">Nomad Canvas</h3>
+                <span class="project-year">2025</span>
+              </div>
+              <p class="project-desc" style="margin-top: 0.5rem;">
+                Mobile-first collaborative itinerary planner with offline caching, drag-and-drop scheduling, and responsive split-pane maps.
+              </p>
+            </div>
+            <div class="tag-list">
+              <span class="tag">PWA</span>
+              <span class="tag">Flexbox</span>
+              <span class="tag">IndexedDB</span>
+            </div>
+            <div class="project-footer">
+              <a href="#contact" class="project-link">Explore <span>&rarr;</span></a>
+              <a href="https://github.com" target="_blank" rel="noreferrer" class="project-link" style="color: var(--text-secondary);">GitHub</a>
+            </div>
+          </article>
+
+          <!-- Featured Project 4 (7 columns on desktop) -->
+          <article class="glass-card project-card featured reveal" data-category="fullstack">
+            <div class="project-visual visual-violet">
+              <span>// FinLedger Workspace</span>
+            </div>
+            <div>
+              <div class="project-header">
+                <h3 class="project-title">FinLedger Studio</h3>
+                <span class="project-year">2025</span>
+              </div>
+              <p class="project-desc" style="margin-top: 0.5rem;">
+                High-density financial workspace combining two-dimensional data grids, keyboard-first navigation, and encrypted audit trails.
+              </p>
+            </div>
+            <div class="tag-list">
+              <span class="tag">Next.js</span>
+              <span class="tag">PostgreSQL</span>
+              <span class="tag">Node.js</span>
+              <span class="tag">Tailwind</span>
+            </div>
+            <div class="project-footer">
+              <a href="#contact" class="project-link">Case Study <span>&rarr;</span></a>
+              <a href="https://github.com" target="_blank" rel="noreferrer" class="project-link" style="color: var(--text-secondary);">GitHub</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SKILLS MATRIX & EXPERIENCE TIMELINE
+         ==================================================================== -->
+    <section id="experience">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Capabilities</span>
+          <h2 class="section-title">Skills Matrix &amp; Experience</h2>
+          <p class="section-subtitle">A structured balance of layout engineering, front-end architecture, and scalable back-end delivery.</p>
+        </div>
+
+        <div class="matrix-layout">
+          <!-- 2x2 Skills Matrix Grid -->
+          <div class="skills-matrix">
+            <article class="glass-card skill-group reveal">
+              <div class="skill-group-header">
+                <span class="focus-badge">UI</span>
+                <h3>Layout &amp; Styling</h3>
+              </div>
+              <div class="skill-meter-list">
+                <div class="skill-meter">
+                  <div class="skill-meter-top"><span>CSS Grid &amp; Flexbox</span><span>98%</span></div>
+                  <div class="progress-track"><div class="progress-fill" style="width: 98%;"></div></div>
+                </div>
+                <div class="skill-meter">
+                  <div class="skill-meter-top"><span>Responsive Architecture</span><span>96%</span></div>
+                  <div class="progress-track"><div class="progress-fill" style="width: 96%;"></div></div>
+                </div>
+                <div class="skill-meter">
+                  <div class="skill-meter-top"><span>CSS Variables &amp; Theming</span><span>95%</span></div>
+                  <div class="progress-track"><div class="progress-fill" style="width: 95%;"></div></div>
+                </div>
+              </div>
+            </article>
+
+            <article class="glass-card skill-group reveal">
+              <div class="skill-group-header">
+                <span class="focus-badge">FE</span>
+                <h3>Frontend Engineering</h3>
+              </div>
+              <div class="skill-meter-list">
+                <div class="skill-meter">
+                  <div class="skill-meter-top"><span>Semantic HTML5 / A11y</span><span>97%</span></div>
+                  <div class="progress-track"><div class="progress-fill" style="width: 97%;"></div></div>
+                </div>
+                <div class="skill-meter">
+                  <div class="skill-meter-top"><span>JavaScript (ES2026) / TS</span><span>94%</span></div>
+                  <div class="progress-track"><div class="progress-fill" style="width: 94%;"></div></div>
+                </div>
+                <div class="skill-meter">
+                  <div class="skill-meter-top"><span>React / Next.js</span><span>92%</span></div>
+                  <div class="progress-track"><div class="progress-fill" style="width: 92%;"></div></div>
+                </div>
+              </div>
+            </article>
+
+            <article class="glass-card skill-group reveal">
+              <div class="skill-group-header">
+                <span class="focus-badge">BE</span>
+                <h3>Backend &amp; APIs</h3>
+              </div>
+              <div class="skill-meter-list">
+                <div class="skill-meter">
+                  <div class="skill-meter-top"><span>Node.js &amp; Express</span><span>88%</span></div>
+                  <div class="progress-track"><div class="progress-fill" style="width: 88%;"></div></div>
+                </div>
+                <div class="skill-meter">
+                  <div class="skill-meter-top"><span>PostgreSQL &amp; Redis</span><span>84%</span></div>
+                  <div class="progress-track"><div class="progress-fill" style="width: 84%;"></div></div>
+                </div>
+              </div>
+            </article>
+
+            <article class="glass-card skill-group reveal">
+              <div class="skill-group-header">
+                <span class="focus-badge">DX</span>
+                <h3>Performance &amp; Tooling</h3>
+              </div>
+              <div class="skill-meter-list">
+                <div class="skill-meter">
+                  <div class="skill-meter-top"><span>Core Web Vitals</span><span>95%</span></div>
+                  <div class="progress-track"><div class="progress-fill" style="width: 95%;"></div></div>
+                </div>
+                <div class="skill-meter">
+                  <div class="skill-meter-top"><span>Git, CI/CD &amp; Testing</span><span>90%</span></div>
+                  <div class="progress-track"><div class="progress-fill" style="width: 90%;"></div></div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Experience Timeline -->
+          <article class="glass-card timeline-card reveal">
+            <h3 style="font-size: 1.2rem; font-weight: 700;">Experience Timeline</h3>
+            <div class="timeline">
+              <div class="timeline-item">
+                <div class="timeline-meta">
+                  <span class="timeline-role">Staff Frontend Engineer</span>
+                  <span class="timeline-date">2024 — Present</span>
+                </div>
+                <span class="timeline-company">NovaStack Systems</span>
+                <p class="timeline-desc">Led the migration to a unified CSS Grid design system, cutting bundle size by 38% and boosting mobile Lighthouse scores to 99.</p>
+              </div>
+
+              <div class="timeline-item">
+                <div class="timeline-meta">
+                  <span class="timeline-role">FrontEnd Developer</span>
+                  <span class="timeline-date">2021 — 2024</span>
+                </div>
+                <span class="timeline-company">Veloce Labs</span>
+                <p class="timeline-desc">Architected responsive analytics dashboards and an accessible light/dark token pipeline used across 6 enterprise web apps.</p>
+              </div>
+
+              <div class="timeline-item">
+                <div class="timeline-meta">
+                  <span class="timeline-role">Full-Stack Developer</span>
+                  <span class="timeline-date">2019 — 2021</span>
+                </div>
+                <span class="timeline-company">PixelCraft Digital</span>
+                <p class="timeline-desc">Delivered high-conversion marketing sites and custom client portals built with semantic HTML, modern CSS3, and Node.js APIs.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CONTACT SECTION & STYLED FORM
+         ==================================================================== -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Get In Touch</span>
+          <h2 class="section-title">Let’s build something remarkable</h2>
+          <p class="section-subtitle">Have a product idea, design system initiative, or engineering role in mind? Drop a message below.</p>
+        </div>
+
+        <div class="contact-grid">
+          <article class="glass-card contact-info reveal">
+            <div>
+              <h3 style="font-size: 1.25rem; font-weight: 700;">Direct Channels</h3>
+              <p style="color: var(--text-secondary); margin-top: 0.4rem; font-size: 0.94rem;">
+                I typically respond within one business day across email and LinkedIn.
+              </p>
+            </div>
+
+            <div class="contact-methods">
+              <div class="contact-method">
+                <span class="focus-badge">@</span>
+                <div>
+                  <strong>Email</strong>
+                  <span>hello@email.dev</span>
+                </div>
+              </div>
+              <div class="contact-method">
+                <span class="focus-badge">IN</span>
+                <div>
+                  <strong>Location</strong>
+                  <span>India &middot; Remote Worldwide</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <form class="glass-card contact-form reveal" id="contactForm" novalidate>
+            <div class="form-group">
+              <label for="name">Full Name</label>
+              <input class="form-control" type="text" id="name" name="name" placeholder="Jane Doe" required />
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input class="form-control" type="email" id="email" name="email" placeholder="jane@company.com" required />
+            </div>
+
+            <div class="form-group full-width">
+              <label for="subject">Subject</label>
+              <input class="form-control" type="text" id="subject" name="subject" placeholder="Project inquiry or collaboration" />
+            </div>
+
+            <div class="form-group full-width">
+              <label for="message">Message</label>
+              <textarea class="form-control" id="message" name="message" placeholder="Tell me about your timeline, goals, and tech stack..." required></textarea>
+            </div>
+
+            <div class="form-submit-row" style="display: flex; flex-direction: column; gap: 0.85rem;">
+              <button type="submit" class="btn btn-primary" style="width: fit-content;">
+                Send Message
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              </button>
+              <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       FOOTER
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="currentYear">2026</span> Gnaneswar. Engineered with semantic HTML5, CSS Grid &amp; Flexbox.</p>
+      <div style="display: flex; gap: 1.25rem;">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       VANILLA JAVASCRIPT INTERACTIVITY
+       ====================================================================== -->
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeToggle = document.getElementById('themeToggle');
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileNav = document.getElementById('mobileNav');
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const projectCards = document.querySelectorAll('.project-card');
+      const contactForm = document.getElementById('contactForm');
+      const formFeedback = document.getElementById('formFeedback');
+      const currentYear = document.getElementById('currentYear');
+
+      // Set dynamic copyright year
+      if (currentYear) {
+        currentYear.textContent = new Date().getFullYear();
+      }
+
+      // 1. Dynamic Theme Switcher with localStorage persistence
+      const savedTheme = localStorage.getItem('portfolio-theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        root.setAttribute('data-theme', savedTheme);
+      }
+
+      themeToggle?.addEventListener('click', () => {
+        const currentTheme = root.getAttribute('data-theme') || 'dark';
+        const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', nextTheme);
+        localStorage.setItem('portfolio-theme', nextTheme);
+      });
+
+      // 2. Mobile Navigation Drawer Toggle
+      mobileMenuBtn?.addEventListener('click', () => {
+        const isOpen = mobileNav.classList.toggle('open');
+        mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+      });
+
+      mobileNav?.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileNav.classList.remove('open');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // 3. Project Category Filtering
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.dataset.filter;
+          filterButtons.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          projectCards.forEach((card) => {
+            const category = card.dataset.category;
+            if (filter === 'all' || category === filter) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      // 4. Scroll Reveal Animation via IntersectionObserver
+      const revealElements = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('in-view');
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+        revealElements.forEach((el) => observer.observe(el));
+      } else {
+        revealElements.forEach((el) => el.classList.add('in-view'));
+      }
+
+      // 5. Accessible Contact Form Validation & Feedback
+      contactForm?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const message = document.getElementById('message').value.trim();
+
+        if (!name || !email || !message) {
+          formFeedback.textContent = 'Please fill in your name, email address, and message before sending.';
+          formFeedback.style.background = 'rgba(239, 68, 68, 0.14)';
+          formFeedback.style.borderColor = 'rgba(239, 68, 68, 0.35)';
+          formFeedback.style.color = '#f87171';
+          formFeedback.classList.add('visible');
+          return;
+        }
+
+        formFeedback.textContent = `Thanks, ${name}! Your message has been received. I'll reply to ${email} shortly.`;
+        formFeedback.style.background = 'rgba(16, 185, 129, 0.14)';
+        formFeedback.style.borderColor = 'rgba(16, 185, 129, 0.35)';
+        formFeedback.style.color = 'var(--status-online)';
+        formFeedback.classList.add('visible');
+        contactForm.reset();
+      });
+    })();
+  </script>
+</body>
+</html>
